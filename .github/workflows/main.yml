@@ -1,19 +1,22 @@
- name: Build OrangeClient
+name: Build OrangeClient
 
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
   build:
+    name: Build Minecraft mod
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download source
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Install Java 25
+      - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,7 +27,7 @@ jobs:
         with:
           gradle-version: "9.8"
 
-      - name: Build OrangeClient
+      - name: Compile OrangeClient
         run: gradle build --no-daemon
 
       - name: Upload JAR
